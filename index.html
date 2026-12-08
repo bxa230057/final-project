@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Day Generator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <div class="scene">
+
+        <div class="weatherFx" id="weatherFx"></div>
+        <div class="flash" id="flash"></div>
+
+        <h1 class="bigTitle">Day Generator</h1>
+
+        <div class="phoneWrap">
+
+        <img class="hand handBack" src="assets/img/hand-back.svg" alt="">
+
+        <div class="phone">
+
+            <div class="statusBar">
+                <span class="clock" id="clock"></span>
+                <span class="statusIcons">
+                    <span class="signal"><span></span><span></span><span></span><span></span></span>
+                    <span class="battery"><span class="batteryLevel"></span></span>
+                </span>
+            </div>
+
+            <div class="screen" id="screen">
+
+            <header>
+                <p class="appTitle">Day Generator</p>
+                <p class="instructions">Press New Day. Click a box to lock it. Press Post to share only what you locked.</p>
+            </header>
+
+            <main>
+
+                <section class="day" id="dayView">
+                    <p class="dateLine" id="dateLine"></p>
+                    <button class="slot" data-category="weather">
+                        <span class="slotTop"><span class="label">Weather</span><span class="status">click to lock</span></span>
+                        <span class="value">...</span>
+                    </button>
+                    <button class="slot" data-category="place">
+                        <span class="slotTop"><span class="label">Where you were</span><span class="status">click to lock</span></span>
+                        <span class="value">...</span>
+                    </button>
+                    <button class="slot" data-category="mood">
+                        <span class="slotTop"><span class="label">Mood</span><span class="status">click to lock</span></span>
+                        <span class="value">...</span>
+                    </button>
+                    <button class="slot" data-category="event">
+                        <span class="slotTop"><span class="label">What happened</span><span class="status">click to lock</span></span>
+                        <span class="value">...</span>
+                    </button>
+                    <button class="slot" data-category="caption">
+                        <span class="slotTop"><span class="label">What you posted</span><span class="status">click to lock</span></span>
+                        <span class="value">...</span>
+                    </button>
+                </section>
+
+                <p class="notice" id="notice"></p>
+
+                <section class="postView hidden" id="postView">
+                    <h2>Your feed</h2>
+
+                    <div class="meter">
+                        <div class="meterTop">
+                            <span class="label">How real your feed is</span>
+                            <span class="meterValue" id="meterValue">100%</span>
+                        </div>
+                        <div class="meterTrack"><div class="meterFill" id="meterFill"></div></div>
+                    </div>
+
+                    <div class="newPost"></div>
+                    <div class="hiddenParts hidden"></div>
+                    <h3 class="earlierTitle hidden">Earlier</h3>
+                    <div class="feed"></div>
+                </section>
+
+            </main>
+
+            </div>
+
+            <div class="bottomBar">
+                <div class="barSet" id="controls">
+                    <button class="btn hollow" id="newDay">New Day</button>
+                    <button class="btn accent" id="post">Post</button>
+                </div>
+                <div class="barSet hidden" id="feedControls">
+                    <button class="btn hollow" id="reveal">Reveal</button>
+                    <button class="btn" id="back">New Day</button>
+                </div>
+            </div>
+
+        </div>
+
+        <img class="hand handFront" src="assets/img/hand-front.svg" alt="">
+        <img class="hand thumb" id="thumb" src="assets/img/hand-thumb.svg" alt="">
+
+        </div>
+    </div>
+
+    <script src="https://criticalwebdesign.github.io/book/assets/js/functions.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

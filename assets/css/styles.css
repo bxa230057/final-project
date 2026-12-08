@@ -1,0 +1,598 @@
+/* styles.css */
+
+/* colors */
+:root {
+    --black: #000000;
+    --layer: #202020;
+    --line: #404040;
+    --gray: #808080;
+    --light: #C0C0C0;
+    --white: #FFFFFF;
+    --accent: #0088FF;
+    --error: #FF383C;
+    --pink: #FF2D55;
+    --tint: #FFFFFF;
+}
+
+div,
+section,
+button {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--white);
+    background-color: var(--gray);
+    transition: background-color 1s;
+}
+
+p,
+h1,
+h2,
+h3 {
+    margin: 0;
+}
+
+.label,
+.status,
+.dateLine,
+.earlierTitle,
+.newBadge,
+.meterValue {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.label,
+.status,
+.dateLine,
+.earlierTitle,
+.instructions,
+.postTime,
+.crossed {
+    color: var(--light);
+}
+
+/* background */
+
+.weatherFx,
+.flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* weather pieces */
+.drop,
+.cloud,
+.fogBand,
+.gust,
+.star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    background-color: rgba(255, 255, 255, .6);
+    animation: drift linear infinite;
+}
+
+.drop {
+    width: 2px;
+    height: 56px;
+    animation-name: fall;
+}
+
+.cloud {
+    width: 224px;
+    height: 72px;
+    border-radius: 72px;
+    opacity: .7;
+}
+
+.fogBand {
+    width: 70vw;
+    height: 160px;
+    border-radius: 160px;
+    opacity: .35;
+}
+
+.gust {
+    width: 160px;
+    height: 2px;
+}
+
+.star {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    animation-name: twinkle;
+}
+
+.sun {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 416px;
+    height: 416px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, .4);
+    animation: pulse ease-in-out infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-110vh); }
+    to { transform: translateY(110vh); }
+}
+
+@keyframes drift {
+    from { transform: translateX(-110vw); }
+    to { transform: translateX(110vw); }
+}
+
+@keyframes twinkle {
+    50% { opacity: .2; }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.08); }
+}
+
+/* flash and hearts */
+.flash {
+    display: none;
+    background-color: var(--white);
+    opacity: 0;
+}
+
+.flash.flashOn {
+    display: block;
+    animation: fadeInOut .6s ease-out;
+}
+
+@keyframes fadeInOut {
+    20% { opacity: .8; }
+}
+
+/* page layout, phone and hand */
+
+.scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px 232px;
+    overflow: hidden;
+}
+
+.bigTitle {
+    position: relative;
+    font-size: 56px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--black);
+    margin-bottom: 24px;
+}
+
+.phoneWrap {
+    position: relative;
+    width: 384px;
+    max-width: 100%;
+}
+
+.phone {
+    position: relative;
+    z-index: 2;
+    height: 760px;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 32px 32px;
+    background-color: var(--black);
+    border: 4px solid var(--line);
+    border-radius: 56px;
+    overflow: hidden;
+}
+
+.screen {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 4px;
+    margin: -4px;
+}
+
+.screen::-webkit-scrollbar {
+    display: none;
+}
+
+.hand {
+    position: absolute;
+    max-width: none;
+}
+
+.handBack {
+    z-index: 1;
+    left: -120px;
+    top: 380px;
+    width: 624px;
+}
+
+.handFront {
+    z-index: 3;
+    left: 358px;
+    top: 424px;
+    width: 70px;
+}
+
+.thumb {
+    z-index: 3;
+    left: -76px;
+    top: 474px;
+    width: 110px;
+}
+
+/* thumb tap */
+.thumb.tap {
+    animation: tap .5s ease-in-out;
+}
+
+@keyframes tap {
+    50% { transform: translateX(5px) rotate(3deg); }
+}
+
+/* status bar and header */
+
+.statusBar,
+.statusIcons,
+.signal,
+.slotTop,
+.meterTop,
+.barSet {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.statusBar {
+    font-size: 12px;
+    margin: -16px 0 24px;
+    padding: 0 8px;
+}
+
+.signal {
+    align-items: flex-end;
+    height: 12px;
+    margin-right: 6px;
+}
+
+.signal span {
+    width: 3px;
+    margin-left: 2px;
+    background-color: var(--white);
+}
+
+.signal span:nth-child(1) { height: 4px; }
+.signal span:nth-child(2) { height: 6px; }
+.signal span:nth-child(3) { height: 9px; }
+.signal span:nth-child(4) { height: 12px; }
+
+.battery {
+    width: 24px;
+    height: 12px;
+    padding: 1px;
+    border: 1px solid var(--white);
+    border-radius: 3px;
+}
+
+.batteryLevel {
+    display: block;
+    width: 70%;
+    height: 100%;
+    background-color: var(--white);
+}
+
+.appTitle {
+    font-size: 24px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.instructions,
+.notice,
+.reward {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.instructions {
+    margin-bottom: 24px;
+}
+
+.dateLine {
+    margin-bottom: 12px;
+}
+
+.notice {
+    color: var(--error);
+    margin-top: 16px;
+}
+
+/* day boxes */
+
+.slot {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: var(--layer);
+    border: 2px solid var(--layer);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: opacity 100ms ease-out;
+}
+
+.slotTop {
+    margin-bottom: 8px;
+}
+
+.value {
+    display: block;
+    font-size: 16px;
+    transition: opacity 100ms ease-out;
+}
+
+.slot.changing .value {
+    opacity: 0;
+}
+
+.status,
+.newBadge {
+    padding: 4px 6px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+
+/* locked */
+.slot.locked {
+    background-color: var(--black);
+    border-color: var(--tint);
+}
+
+.slot.locked .status,
+.newBadge {
+    color: var(--white);
+    border-color: var(--tint);
+}
+
+/* buttons */
+
+.bottomBar {
+    padding-top: 16px;
+}
+
+.btn {
+    height: 41px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 24px;
+    letter-spacing: inherit;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--black);
+    background-color: var(--white);
+    border: 2px solid transparent;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: opacity 100ms ease-out;
+}
+
+.accent {
+    background-color: var(--accent);
+}
+
+.hollow {
+    color: var(--white);
+    background-color: transparent;
+    border-color: var(--white);
+}
+
+.btn:hover,
+.slot:hover {
+    opacity: .9;
+}
+
+.btn:active,
+.slot:active {
+    opacity: .7;
+}
+
+/* keyboard focus */
+button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* feed */
+
+.postView h2 {
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.meterTop {
+    margin-bottom: 8px;
+}
+
+.meterTrack {
+    height: 8px;
+    margin-bottom: 16px;
+    background-color: var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.meterFill {
+    height: 100%;
+    background-color: var(--tint);
+    border-radius: 8px;
+}
+
+.postCard,
+.hiddenParts {
+    position: relative;
+    margin-bottom: 8px;
+    padding: 16px;
+    background-color: var(--layer);
+    border-radius: 18px;
+}
+
+.postUser,
+.postLikes {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.postUser {
+    margin-bottom: 16px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    background-color: var(--pink);
+    border-radius: 50%;
+}
+
+.postTime {
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.newBadge {
+    margin-left: auto;
+}
+
+.postCard p {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.postLikes {
+    margin-top: 16px;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+}
+
+.heart {
+    position: absolute;
+    color: var(--pink);
+    opacity: 0;
+    animation: fadeInOut 1.2s ease-out;
+}
+
+.heart .icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* earlier posts */
+.earlierTitle {
+    margin: 32px 0 8px;
+}
+
+.feed .postCard {
+    background-color: transparent;
+    border: 1px solid var(--line);
+}
+
+.feed .postCard p {
+    font-size: 12px;
+}
+
+.feed .newBadge,
+.feed .heart {
+    display: none;
+}
+
+/* hidden parts */
+.hiddenParts p {
+    margin-bottom: 16px;
+}
+
+.hiddenParts .label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.crossed {
+    font-size: 16px;
+    text-decoration: line-through;
+}
+
+.reward {
+    color: var(--white);
+}
+
+/* phones */
+
+@media (max-width: 500px) {
+    .scene {
+        padding: 8px;
+        align-items: stretch;
+    }
+
+    .bigTitle {
+        font-size: 32px;
+        margin: 16px 0;
+    }
+
+    .phoneWrap {
+        width: 100%;
+    }
+
+    .phone {
+        height: auto;
+        min-height: 85vh;
+        padding: 24px 16px;
+        border: none;
+        border-radius: 24px;
+        overflow: visible;
+    }
+
+    .screen {
+        overflow-y: visible;
+    }
+
+    .statusBar,
+    .hand {
+        display: none;
+    }
+}
+
+/* keep last */
+.hidden {
+    display: none;
+}
